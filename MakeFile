@@ -1,0 +1,27 @@
+# Makefile for Lab 2
+
+CC = gcc
+CFLAGS = -Wall -g
+
+# Default target - builds everything
+all: myshell looper mypipe
+	chmod +x myshell looper mypipe
+
+# Build the main shell program
+myshell: myshell.c LineParser.c LineParser.h
+	$(CC) $(CFLAGS) -o myshell myshell.c LineParser.c
+
+# Build the pipe exercise program
+mypipe: mypipe.c
+	$(CC) $(CFLAGS) -o mypipe mypipe.c
+
+# Build the looper test program
+looper: looper.c
+	$(CC) $(CFLAGS) -o looper looper.c
+
+# Clean up compiled files
+clean:
+	rm -f myshell mypipe looper
+
+# Phony targets
+.PHONY: all clean

@@ -1,0 +1,19 @@
+{
+	"name": "System Programming Lab A",
+	"image": "mcr.microsoft.com/devcontainers/cpp:debian",
+	
+	// פקודות שירוצו פעם אחת כשהקונטיינר נוצר
+	// מתקין: כלי פיתוח, תמיכה ב-32 ביט, nasm, gdb
+	"postCreateCommand": "apt-get update && apt-get install -y build-essential gcc-multilib nasm gdb make",
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-vscode.cpptools"
+			]
+		}
+	},
+
+	// מריץ כמשתמש root כדי שנוכל להתקין דברים
+	"remoteUser": "root"
+}
